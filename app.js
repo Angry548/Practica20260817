@@ -1,11 +1,13 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const cors = require('cors'); // <--- 1. Importar cors
 
 const app = express();
+app.use(cors()); // <--- 2. Permitir peticiones desde cualquier origen (React)
 app.use(express.json());
 
 // 1. CONEXIÓN A MONGOOSE
-mongoose.connect('mongodb://127.0.0.1:27017/practica20260817')
+mongoose.connect('mongodb://127.0.0.1:27017/practica20260905')
   .then(() => console.log('Conectado exitosamente a MongoDB'))
   .catch(err => console.error('Error de conexión a MongoDB:', err));
 
